@@ -20,6 +20,7 @@ dist/
 .DS_Store
 .idea/
 *.log
+.cursor
 
 # Never, ever commit copyrighted ROMs or BIOS. Test ROMs come via git submodules.
 # Golden PNGs are our own output and ARE committed (see tests/golden/).
@@ -32,5 +33,5 @@ dist/
 *.sms
 *.gg
 *.bios
+*.iso
 # CHIP-8 test ROMs are tiny and public-domain; allow explicitly if vendored.
-

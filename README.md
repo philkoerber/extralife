@@ -70,8 +70,18 @@ See the [package README](packages/extralife/README.md) for props and local-file 
 | `nes` | NES |
 | `tamagotchi` | Tamagotchi |
 
-Only these four devices are supported. Game Boy Color (GBC) and the other
-systems in the roadmap are planned, not included cores.
+Only these four devices are supported in the public npm package. Game Boy Color
+(GBC) and the other roadmap systems are not included playback cores.
+
+**PS2 development has started:** [`extralife-ps2`](crates/extralife-ps2/README.md)
+is a native Rust/WASM core using the MIT-licensed
+[RustEE](https://github.com/cakehonolulu/RustEE) as a reference. It now has
+seekable ISO boot-file loading, expanded EE/MMI/COP1 execution, explicit startup
+kernel HLE, and a real GIF/GS software-rendering subset with swizzled VRAM. An
+original guest ELF drives the graphics test; this is **not yet playable PS2
+support**. Complete kernel/IOP,
+CDVD hardware, timed display, audio, controllers, and React `device="ps2"`
+integration remain unfinished. Try `cargo run -p extralife-ps2 --example gs_smoke`.
 
 ## Architecture
 
@@ -176,6 +186,7 @@ See `consoles.csv` for the full target table (references, licenses, tests).
 | 4     | SNES                                                           | planned |
 | 5     | Genesis / Mega Drive                                           | planned |
 | 6     | Game Boy Advance                                               | planned |
+| —     | PlayStation 2                                                  | experimental EE/ISO/GIF/GS core; not playable |
 | —     | Extra lives for the weird: Atari 2600, Tamagotchi, sound chips | Tamagotchi done, rest planned |
 
 ## npm package contents
@@ -306,7 +317,9 @@ This library is [MIT-licensed](LICENSE), copyright 2026 extralife contributors.
 The same license is included in the npm package. Therefore:
 
 - **Port freely:** ISC/MIT sources only — [ares](https://github.com/ares-emulator/ares) (ISC),
-  [SameBoy](https://github.com/LIJI32/SameBoy) (MIT/Expat).
+  [SameBoy](https://github.com/LIJI32/SameBoy) (MIT/Expat),
+  [RustEE](https://github.com/cakehonolulu/RustEE) (MIT; experimental PS2 reference).
+  Retain upstream notices; see the [PS2 third-party notices](crates/extralife-ps2/THIRD_PARTY_NOTICES.md).
 - **Reference only, never translate:** GPL/MPL sources (Mesen 2, mGBA,
   Stella, blastem, tamalib).
 - **Do not touch:** non-commercial licenses (snes9x, Genesis Plus GX).

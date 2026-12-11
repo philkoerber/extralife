@@ -42,6 +42,8 @@ jobs:
       - name: Install wasm-pack
         run: cargo install wasm-pack --version 0.15.0 --locked
       - run: pnpm install --frozen-lockfile
+      - name: Test experimental PS2 WASM (not published)
+        run: node scripts/test-ps2-wasm.mjs
       - name: Build publishable JavaScript, declarations, and WASM
         run: pnpm --filter @philkoerber/extralife build
       - run: pnpm -r typecheck

@@ -6,6 +6,7 @@ members = [
     "crates/extralife-gameboy",
     "crates/extralife-nes",
     "crates/extralife-tamagotchi",
+    "crates/extralife-ps2",
 ]
 
 [workspace.package]
